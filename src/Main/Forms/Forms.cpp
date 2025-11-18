@@ -84,12 +84,13 @@ MainFrameBase::MainFrameBase( wxWindow* parent, wxWindowID id, const wxString& t
 	FavoritesMenu->AppendSeparator();
 	
 	MainMenuBar->Append( FavoritesMenu, _("MENU_FAVORITES") ); 
-	
+
 	ToolsMenu = new wxMenu();
 	wxMenuItem* BenchmarkMenuItem;
 	BenchmarkMenuItem = new wxMenuItem( ToolsMenu, wxID_ANY, wxString( _("IDM_BENCHMARK") ) , wxEmptyString, wxITEM_NORMAL );
 	ToolsMenu->Append( BenchmarkMenuItem );
-	
+
+	ToolsMenu->AppendSeparator();
 	wxMenuItem* EncryptionTestMenuItem;
 	EncryptionTestMenuItem = new wxMenuItem( ToolsMenu, wxID_ANY, wxString( _("IDM_TEST_VECTORS") ) , wxEmptyString, wxITEM_NORMAL );
 	ToolsMenu->Append( EncryptionTestMenuItem );
@@ -126,6 +127,19 @@ MainFrameBase::MainFrameBase( wxWindow* parent, wxWindowID id, const wxString& t
 	
 	WipeCachedPasswordsMenuItem = new wxMenuItem( ToolsMenu, wxID_ANY, wxString( _("IDM_WIPE_CACHE") ) , wxEmptyString, wxITEM_NORMAL );
 	ToolsMenu->Append( WipeCachedPasswordsMenuItem );
+
+	//veraser - begin
+	ToolsMenu->AppendSeparator();
+	// New Secure Copy menu item
+	wxMenuItem* SecureCopyMenuItem;
+	SecureCopyMenuItem = new wxMenuItem( ToolsMenu, wxID_ANY, wxString( _("IDM_SECURE_COPY") ) , wxEmptyString, wxITEM_NORMAL );
+	ToolsMenu->Append( SecureCopyMenuItem );
+
+	// New Secure Delete menu item
+	wxMenuItem* SecureDeleteMenuItem;
+	SecureDeleteMenuItem = new wxMenuItem( ToolsMenu, wxID_ANY, wxString( _("IDM_SECURE_DELETE") ) , wxEmptyString, wxITEM_NORMAL );
+	ToolsMenu->Append( SecureDeleteMenuItem );
+	//veraser - end
 	
 	MainMenuBar->Append( ToolsMenu, _("MENU_TOOLS") ); 
 	
@@ -426,6 +440,10 @@ MainFrameBase::MainFrameBase( wxWindow* parent, wxWindowID id, const wxString& t
 	this->Connect( OrganizeFavoritesMenuItem->GetId(), wxEVT_COMMAND_MENU_SELECTED, wxCommandEventHandler( MainFrameBase::OnOrganizeFavoritesMenuItemSelected ) );
 	this->Connect( MountAllFavoritesMenuItem->GetId(), wxEVT_COMMAND_MENU_SELECTED, wxCommandEventHandler( MainFrameBase::OnMountAllFavoritesMenuItemSelected ) );
 	this->Connect( BenchmarkMenuItem->GetId(), wxEVT_COMMAND_MENU_SELECTED, wxCommandEventHandler( MainFrameBase::OnBenchmarkMenuItemSelected ) );
+	//veraser - begin
+	this->Connect( SecureCopyMenuItem->GetId(), wxEVT_COMMAND_MENU_SELECTED, wxCommandEventHandler( MainFrameBase::OnSecureCopyMenuItemSelected ) );
+	this->Connect( SecureDeleteMenuItem->GetId(), wxEVT_COMMAND_MENU_SELECTED, wxCommandEventHandler( MainFrameBase::OnSecureDeleteMenuItemSelected ) );
+	//veraser - end
 	this->Connect( EncryptionTestMenuItem->GetId(), wxEVT_COMMAND_MENU_SELECTED, wxCommandEventHandler( MainFrameBase::OnEncryptionTestMenuItemSelected ) );
 	this->Connect( VolumeCreationWizardMenuItem->GetId(), wxEVT_COMMAND_MENU_SELECTED, wxCommandEventHandler( MainFrameBase::OnCreateVolumeButtonClick ) );
 	this->Connect( BackupVolumeHeadersMenuItem->GetId(), wxEVT_COMMAND_MENU_SELECTED, wxCommandEventHandler( MainFrameBase::OnBackupVolumeHeadersMenuItemSelected ) );
@@ -489,6 +507,10 @@ MainFrameBase::~MainFrameBase()
 	this->Disconnect( wxID_ANY, wxEVT_COMMAND_MENU_SELECTED, wxCommandEventHandler( MainFrameBase::OnOrganizeFavoritesMenuItemSelected ) );
 	this->Disconnect( wxID_ANY, wxEVT_COMMAND_MENU_SELECTED, wxCommandEventHandler( MainFrameBase::OnMountAllFavoritesMenuItemSelected ) );
 	this->Disconnect( wxID_ANY, wxEVT_COMMAND_MENU_SELECTED, wxCommandEventHandler( MainFrameBase::OnBenchmarkMenuItemSelected ) );
+	//veraser - begin
+	this->Disconnect( wxID_ANY, wxEVT_COMMAND_MENU_SELECTED, wxCommandEventHandler( MainFrameBase::OnSecureCopyMenuItemSelected ) );
+	this->Disconnect( wxID_ANY, wxEVT_COMMAND_MENU_SELECTED, wxCommandEventHandler( MainFrameBase::OnSecureDeleteMenuItemSelected ) );
+	//veraser - end
 	this->Disconnect( wxID_ANY, wxEVT_COMMAND_MENU_SELECTED, wxCommandEventHandler( MainFrameBase::OnEncryptionTestMenuItemSelected ) );
 	this->Disconnect( wxID_ANY, wxEVT_COMMAND_MENU_SELECTED, wxCommandEventHandler( MainFrameBase::OnCreateVolumeButtonClick ) );
 	this->Disconnect( wxID_ANY, wxEVT_COMMAND_MENU_SELECTED, wxCommandEventHandler( MainFrameBase::OnBackupVolumeHeadersMenuItemSelected ) );

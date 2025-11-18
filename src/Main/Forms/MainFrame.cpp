@@ -793,6 +793,28 @@ namespace VeraCrypt
 		dialog.ShowModal();
 	}
 
+	//veraser - begin
+	void MainFrameBase::OnSecureCopyMenuItemSelected( wxCommandEvent& event )
+	{
+#ifdef TC_MACOSX
+		if (Gui->IsInBackgroundMode())
+			Gui->SetBackgroundMode (false);
+#endif
+		BenchmarkDialog dialog (this);
+		dialog.ShowModal();
+	}
+
+	void MainFrameBase::OnSecureDeleteMenuItemSelected( wxCommandEvent& event )
+	{
+#ifdef TC_MACOSX
+		if (Gui->IsInBackgroundMode())
+			Gui->SetBackgroundMode (false);
+#endif
+		BenchmarkDialog dialog (this);
+		dialog.ShowModal();
+	}
+	//veraser - end
+
 	void MainFrame::OnClearSlotSelectionMenuItemSelected (wxCommandEvent& event)
 	{
 		Gui->ClearListCtrlSelection (SlotListCtrl);
@@ -1504,6 +1526,12 @@ namespace VeraCrypt
 		Gui->AppendToMenu (popup, LangString["IDM_RESTORE_VOL_HEADER"], this, wxCommandEventHandler (MainFrame::OnRestoreVolumeHeaderMenuItemSelected));
 
 		PopupMenu (&popup, VolumeToolsButton->GetPosition().x + 2, VolumeToolsButton->GetPosition().y + 2);
+		
+		popup.AppendSeparator ();
+		//veraser - begin
+		Gui->AppendToMenu (popup, LangString["IDM_SECURE_COPY"], this, wxCommandEventHandler (MainFrame::OnSecureCopyMenuItemSelected));
+		Gui->AppendToMenu (popup, LangString["IDM_SECURE_DELETE"], this, wxCommandEventHandler (MainFrame::OnSecureDeleteMenuItemSelected))
+		//veraser - end
 	}
 
 	void MainFrame::OnWipeCacheButtonClick (wxCommandEvent& event)

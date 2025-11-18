@@ -199,6 +199,30 @@
 #define IDC_FORCE_NEXT_BOOT_VERACRYPT   1176
 #define IDC_FORCE_VERACRYPT_BOOT_ENTRY  1177
 #define IDC_FORCE_VERACRYPT_FIRST_BOOT_ENTRY 1178
+//veraser dlg - begin
+// Secure Copy ve Secure Delete diyalog ID'leri
+#define IDD_SECURE_COPY_DLG             1200
+#define IDD_SECURE_DELETE_DLG           1201
+
+// Secure Copy kontrolleri
+#define IDC_SOURCE_BUTTON               1202
+#define IDC_DESTINATION_BUTTON          1203
+#define IDC_SOURCE_PATH                 1204
+#define IDC_DESTINATION_PATH            1205
+
+// Secure Delete kontrolleri  
+#define IDC_TARGET_BUTTON               1206
+#define IDC_TARGET_PATH                 1207
+
+// Tüm algoritma seçenekleri için ID'ler
+#define IDC_ALG_ZERO                    1208
+#define IDC_ALG_RANDOM                  1209
+#define IDC_ALG_DOD3                    1210
+#define IDC_ALG_DOD7                    1211
+#define IDC_ALG_NIST                    1212
+#define IDC_ALG_GUTMANN                 1213
+#define IDC_ALG_SSD                     1214
+//veraser dlg - end
 #define IDM_HELP                        40001
 #define IDM_ABOUT                       40002
 #define IDM_UNMOUNT_VOLUME              40003
@@ -267,6 +291,10 @@
 #define IDM_DEFAULT_MOUNT_PARAMETERS    40066
 #define IDM_DECRYPT_NONSYS_VOL          40067
 #define IDM_VERIFY_RESCUE_DISK_ISO      40068
+//veraser - begin
+#define IDM_SECURE_COPY                 40069
+#define IDM_SECURE_DELETE               40070
+//veraser - end
 
 // Next default values for new objects
 // 
@@ -274,7 +302,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NO_MFC                     1
 #define _APS_NEXT_RESOURCE_VALUE        120
-#define _APS_NEXT_COMMAND_VALUE         40069
+#define _APS_NEXT_COMMAND_VALUE         40072
 #define _APS_NEXT_CONTROL_VALUE         1179
 #define _APS_NEXT_SYMED_VALUE           101
 #endif
